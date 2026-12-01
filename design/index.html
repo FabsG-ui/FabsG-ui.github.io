@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kyga Design Work</title>
+<meta name="description" content="Freelance design work by Fabian &quot;Kyga&quot; Glimbrand: event visuals, stream graphics, emotes and logos.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Manrope:wght@400;500;700&family=JetBrains+Mono:wght@400&display=swap">
+<style>
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+/* Layout: one dark "Figma canvas" ground; each project is a plate (artwork) beside a spec sheet (who, what, tools). Single deliberate dark theme. */
+:root{
+  --ground:#141416; --plate:#1e1e1e; --line:#2c2c30; --fg:#efede7; --muted:#a3a2a8; --accent:#f3bf4a;
+  --display:"Unbounded","Arial Black",system-ui,sans-serif;
+  --body:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--ground);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.6;margin:0}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+a{color:var(--fg);text-decoration-color:var(--accent);text-underline-offset:3px}
+a:hover{color:var(--accent)}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+
+header{padding-block:72px 48px;border-bottom:1px solid var(--line)}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 20px}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(2.6rem,9vw,6rem);line-height:.95;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1 .dot{color:var(--accent)}
+.lede{max-width:58ch;color:var(--muted);font-size:1.1rem;margin:24px 0 0}
+.lede strong{color:var(--fg);font-weight:500}
+.links{display:flex;flex-wrap:wrap;gap:10px 24px;margin-top:28px;font-family:var(--mono);font-size:14px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px;padding:0;list-style:none}
+.tools li{font-family:var(--mono);font-size:12px;letter-spacing:.06em;border:1px solid var(--line);color:var(--muted);padding:4px 10px;border-radius:999px}
+
+main{padding-block:24px 40px}
+.project{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px;padding-block:48px;border-bottom:1px solid var(--line);align-items:start}
+.project:nth-child(even) .plates{order:2}
+.plates{display:grid;gap:8px;grid-template-columns:repeat(var(--cols,1),minmax(0,1fr));min-width:0}
+.plates figure{margin:0;background:var(--plate);border-radius:6px;overflow:hidden;display:flex;align-items:center;justify-content:center;max-width:100%}
+.plates img{display:block;width:100%;height:auto}
+.spec{min-width:0}
+.kind{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+h2{font-family:var(--display);font-weight:500;font-size:clamp(1.5rem,3.2vw,2.1rem);line-height:1.1;margin:0 0 14px;text-wrap:balance}
+.spec p{margin:0 0 20px;color:var(--muted);max-width:52ch}
+dl{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;margin:0;font-size:14px}
+dt{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding-top:2px}
+dd{margin:0}
+
+footer{padding-block:32px 64px;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
+
+@media (max-width:760px){
+  .project{grid-template-columns:minmax(0,1fr);gap:20px;padding-block:36px}
+  .project:nth-child(even) .plates{order:0}
+  header{padding-block:48px 36px}
+}
+@media (prefers-reduced-motion:no-preference){
+  .plates img{transition:transform .4s ease}
+  .plates figure:hover img{transform:scale(1.03)}
+}
+</style>
+
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <p class="eyebrow"><a href="../">fabsg-ui.github.io</a> · Freelance graphic design · Streaming · Content</p>
+    <h1>Kyga<span class="dot">.</span><br>Design work</h1>
+    <p class="lede"><strong>Fabian Glimbrand</strong>, known online as Kyga. I design logos, stream graphics and event visuals for streamers, music projects and online communities, and I run my own channels as a content creator.</p>
+    <div class="links">
+      <a href="https://www.twitch.tv/kygafuelz" target="_blank" rel="noopener">twitch.tv/kygafuelz</a>
+      <a href="https://www.youtube.com/@kygafuelz" target="_blank" rel="noopener">youtube.com/@kygafuelz</a>
+    </div>
+    <ul class="tools" aria-label="Tools">
+      <li>Figma</li><li>Photoshop</li><li>OBS</li>
+    </ul>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="project" aria-labelledby="p-gg">
+    <div class="plates" style="--cols:2">
+      <figure><img src="../assets/img/gg-cypher-poster.webp" width="828" height="1172" loading="lazy" alt="GG Cypher event poster: neon building artwork with date and time, performer names, a QR code and a music-player style progress bar"></figure>
+      <figure><img src="../assets/img/gg-cypher-card.webp" width="936" height="1172" loading="lazy" alt="Artist card for DJ Mighty Ruu styled like a music player, with photo, name and playback controls"></figure>
+    </div>
+    <div class="spec">
+      <p class="kind">Event identity</p>
+      <h2 id="p-gg">GG Cypher</h2>
+      <p>Visuals for a live-streamed music cypher by GG Media. The whole set borrows the look of a music player, so every artist got a "now playing" card and the poster doubles as the track screen.</p>
+      <dl>
+        <dt>Client</dt><dd><a href="https://www.instagram.com/gg_media323/" target="_blank" rel="noopener">GG Media</a></dd>
+        <dt>Made</dt><dd>Poster with QR code, artist cards, logo, stream screens (Be Right Back, Game Over), nameplates</dd>
+        <dt>Tools</dt><dd>Figma</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section class="project" aria-labelledby="p-tw">
+    <div class="plates" style="--cols:1">
+      <figure><img src="../assets/img/twitch-panels.webp" width="800" height="367" loading="lazy" alt="Four Twitch panels in an off-white snakeskin texture with serif lettering: Rules, About Me, Donate and Specs"></figure>
+    </div>
+    <div class="spec">
+      <p class="kind">Stream branding</p>
+      <h2 id="p-tw">Snakeskin channel panels</h2>
+      <p>The panel set on my own Twitch channel, live there today. A pale snakeskin texture with classic serif lettering, plus bold screen titles for the start and break scenes.</p>
+      <dl>
+        <dt>Client</dt><dd>Own channel, <a href="https://www.twitch.tv/kygafuelz" target="_blank" rel="noopener">kygafuelz</a></dd>
+        <dt>Made</dt><dd>About Me, Rules, Donate and Specs panels, Starting and Be Right Back screens</dd>
+        <dt>Tools</dt><dd>Figma</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section class="project" aria-labelledby="p-hy">
+    <div class="plates" style="--cols:1">
+      <figure><img src="../assets/img/raid-sub-luck.webp" width="800" height="587" loading="lazy" alt="Two badge emotes: RAID Luck in yellow with a lightning road sign, and SUB Luck in green with a sparkle, on stitched dark red badges"></figure>
+    </div>
+    <div class="spec">
+      <p class="kind">Emotes</p>
+      <h2 id="p-hy">Raid Luck and Sub Luck</h2>
+      <p>A matching pair of badge emotes for raids and subs. Stitched-badge framing, with one bright color per event so each reads at emote size.</p>
+      <dl>
+        <dt>Client</dt><dd>Streamer hyuslive</dd>
+        <dt>Made</dt><dd>2 emotes</dd>
+        <dt>Tools</dt><dd>Figma</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section class="project" aria-labelledby="p-kn">
+    <div class="plates" style="--cols:2">
+      <figure><img src="../assets/img/k-neutral-wordmark.webp" width="528" height="520" loading="lazy" alt="K Neutral wordmark in red condensed type, with an ornate key forming the letter between K and Neutral"></figure>
+      <figure><img src="../assets/img/k-neutral-key.webp" width="528" height="520" loading="lazy" alt="The K Neutral key mark on its own in red, with a small wordmark in the corner"></figure>
+    </div>
+    <div class="spec">
+      <p class="kind">Logo</p>
+      <h2 id="p-kn">K Neutral</h2>
+      <p>Logo for a band. A tall, condensed red wordmark where an antique key stands in as a letter, and the key also works alone as a mark.</p>
+      <dl>
+        <dt>Client</dt><dd>K Neutral (band)</dd>
+        <dt>Made</dt><dd>Wordmark, standalone key mark</dd>
+        <dt>Tools</dt><dd>Figma</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section class="project" aria-labelledby="p-vr">
+    <div class="plates" style="--cols:1">
+      <figure><img src="../assets/img/vrchat-wings.webp" width="1172" height="1172" loading="lazy" alt="Round logo with a pair of pink angel wings on a white circle"></figure>
+    </div>
+    <div class="spec">
+      <p class="kind">Community logo</p>
+      <h2 id="p-vr">VRChat society emblem</h2>
+      <p>Emblem for a player society in VRChat: a pair of soft pink wings in a white roundel.</p>
+      <dl>
+        <dt>Client</dt><dd>A VRChat society</dd>
+        <dt>Made</dt><dd>Logo</dd>
+        <dt>Tools</dt><dd>Figma</dd>
+      </dl>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Fabian "Kyga" Glimbrand · Freelance graphic designer and content creator</span>
+    <span><a href="../">Main site</a> · <a href="https://www.twitch.tv/kygafuelz" target="_blank" rel="noopener">Twitch</a> · <a href="https://www.youtube.com/@kygafuelz" target="_blank" rel="noopener">YouTube</a></span>
+  </div>
+</footer>
+
+</body>
+</html>
