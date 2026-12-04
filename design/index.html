@@ -3,80 +3,55 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Kyga Design Work</title>
+<title>Design work · Fabian Glimbrand</title>
 <meta name="description" content="Freelance design work by Fabian &quot;Kyga&quot; Glimbrand: event visuals, stream graphics, emotes and logos.">
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Manrope:wght@400;500;700&family=JetBrains+Mono:wght@400&display=swap">
 <style>
 :root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-/* Layout: one dark "Figma canvas" ground; each project is a plate (artwork) beside a spec sheet (who, what, tools). Single deliberate dark theme. */
+/* Same plain look as the home page. Artwork sits on dark plates so it reads like it did in Figma. */
 :root{
-  --ground:#141416; --plate:#1e1e1e; --line:#2c2c30; --fg:#efede7; --muted:#a3a2a8; --accent:#f3bf4a;
-  --display:"Unbounded","Arial Black",system-ui,sans-serif;
-  --body:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
-  color-scheme:dark;
+  color-scheme:light dark;
+  --bg:light-dark(#ffffff,#111112); --ink:light-dark(#151515,#e9e7e3); --soft:light-dark(#5d5d5d,#a4a3a0);
+  --rule:light-dark(#e4e2de,#2a2a2c); --link:light-dark(#1d2bd8,#9aa6ff); --plate:#1e1e1e;
 }
-*{box-sizing:border-box}
-body{background:var(--ground);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.6;margin:0}
-.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-a{color:var(--fg);text-decoration-color:var(--accent);text-underline-offset:3px}
-a:hover{color:var(--accent)}
-a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
-
-header{padding-block:72px 48px;border-bottom:1px solid var(--line)}
-.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 20px}
-h1{font-family:var(--display);font-weight:700;font-size:clamp(2.6rem,9vw,6rem);line-height:.95;letter-spacing:-.02em;margin:0;text-wrap:balance}
-h1 .dot{color:var(--accent)}
-.lede{max-width:58ch;color:var(--muted);font-size:1.1rem;margin:24px 0 0}
-.lede strong{color:var(--fg);font-weight:500}
-.links{display:flex;flex-wrap:wrap;gap:10px 24px;margin-top:28px;font-family:var(--mono);font-size:14px}
-.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px;padding:0;list-style:none}
-.tools li{font-family:var(--mono);font-size:12px;letter-spacing:.06em;border:1px solid var(--line);color:var(--muted);padding:4px 10px;border-radius:999px}
-
-main{padding-block:24px 40px}
-.project{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px;padding-block:48px;border-bottom:1px solid var(--line);align-items:start}
-.project:nth-child(even) .plates{order:2}
-.plates{display:grid;gap:8px;grid-template-columns:repeat(var(--cols,1),minmax(0,1fr));min-width:0}
-.plates figure{margin:0;background:var(--plate);border-radius:6px;overflow:hidden;display:flex;align-items:center;justify-content:center;max-width:100%}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;margin:0;overflow-x:clip}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+a{color:var(--link);text-underline-offset:2px}
+a:focus-visible{outline:2px solid var(--link);outline-offset:2px;border-radius:2px}
+header{padding-block:48px 28px;border-bottom:1px solid var(--rule)}
+.back{font-size:15px;margin:0 0 18px}
+h1{font-size:30px;line-height:1.15;margin:0;text-wrap:balance}
+.lede{max-width:62ch;margin:12px 0 0}
+.links{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:12px;font-size:15px}
+main{padding-block:8px 40px}
+.project{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;padding-block:36px;border-bottom:1px solid var(--rule);align-items:start;scroll-margin-top:16px}
+.plates{display:grid;gap:8px;grid-template-columns:repeat(var(--cols,1),minmax(0,1fr))}
+.plates figure{margin:0;background:var(--plate);border-radius:4px;overflow:hidden;display:flex;align-items:center;justify-content:center}
 .plates img{display:block;width:100%;height:auto}
-.spec{min-width:0}
-.kind{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
-h2{font-family:var(--display);font-weight:500;font-size:clamp(1.5rem,3.2vw,2.1rem);line-height:1.1;margin:0 0 14px;text-wrap:balance}
-.spec p{margin:0 0 20px;color:var(--muted);max-width:52ch}
-dl{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;margin:0;font-size:14px}
-dt{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding-top:2px}
+.kind{font-size:14px;color:var(--soft);margin:0 0 2px}
+h2{font-size:21px;line-height:1.2;margin:0 0 10px;text-wrap:balance}
+.spec p{margin:0 0 16px;max-width:52ch}
+dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:0;font-size:15px}
+dt{color:var(--soft)}
 dd{margin:0}
-
-footer{padding-block:32px 64px;color:var(--muted);font-size:14px}
-footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
-
-@media (max-width:760px){
-  .project{grid-template-columns:minmax(0,1fr);gap:20px;padding-block:36px}
-  .project:nth-child(even) .plates{order:0}
-  header{padding-block:48px 36px}
-}
-@media (prefers-reduced-motion:no-preference){
-  .plates img{transition:transform .4s ease}
-  .plates figure:hover img{transform:scale(1.03)}
-}
+footer{padding-block:28px 56px;color:var(--soft);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}
+@media (max-width:760px){.project{grid-template-columns:minmax(0,1fr);gap:16px;padding-block:28px}header{padding-block:32px 22px}h1{font-size:26px}}
 </style>
 
 </head>
 <body>
 <header>
   <div class="wrap">
-    <p class="eyebrow"><a href="../">fabsg-ui.github.io</a> · Freelance graphic design · Streaming · Content</p>
-    <h1>Kyga<span class="dot">.</span><br>Design work</h1>
-    <p class="lede"><strong>Fabian Glimbrand</strong>, known online as Kyga. I design logos, stream graphics and event visuals for streamers, music projects and online communities, and I run my own channels as a content creator.</p>
+    <p class="back"><a href="../">← Back to fabsg-ui.github.io</a></p>
+    <h1>Design work</h1>
+    <p class="lede">Logos, emotes, stream graphics and event visuals I've made for streamers, music people and online communities, plus my own channel. Almost all of it in Figma, some in Photoshop. I've been doing this on the side since I was about 15.</p>
     <div class="links">
       <a href="https://www.twitch.tv/kygafuelz" target="_blank" rel="noopener">twitch.tv/kygafuelz</a>
       <a href="https://www.youtube.com/@kygafuelz" target="_blank" rel="noopener">youtube.com/@kygafuelz</a>
     </div>
-    <ul class="tools" aria-label="Tools">
-      <li>Figma</li><li>Photoshop</li><li>OBS</li>
-    </ul>
   </div>
 </header>
 
@@ -169,7 +144,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
 
 <footer>
   <div class="wrap">
-    <span>Fabian "Kyga" Glimbrand · Freelance graphic designer and content creator</span>
+    <span>Fabian "Kyga" Glimbrand</span>
     <span><a href="../">Main site</a> · <a href="https://www.twitch.tv/kygafuelz" target="_blank" rel="noopener">Twitch</a> · <a href="https://www.youtube.com/@kygafuelz" target="_blank" rel="noopener">YouTube</a></span>
   </div>
 </footer>

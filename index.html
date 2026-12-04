@@ -3,334 +3,158 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kyga Glimbrand</title>
-<meta name="description" content="Fabian &quot;Kyga&quot; Glimbrand: software development student at Kristianstad University. Projects, security labs and design work.">
-<meta property="og:title" content="Kyga Glimbrand · Projects, labs and design">
-<meta property="og:description" content="Software development student at Kristianstad University. Projects, security labs and design work.">
+<title>Fabian Glimbrand (Kyga)</title>
+<meta name="description" content="Fabian &quot;Kyga&quot; Glimbrand. Software development student in Kristianstad. My links, projects, security labs and design work in one place.">
+<meta property="og:title" content="Fabian &quot;Kyga&quot; Glimbrand">
+<meta property="og:description" content="My links, projects, security labs and design work in one place.">
 <meta property="og:image" content="https://fabsg-ui.github.io/assets/img/gg-cypher-poster.webp">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Manrope:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23141416'/%3E%3Ctext x='16' y='23' font-family='Arial Black,sans-serif' font-size='20' text-anchor='middle' fill='%23f3bf4a'%3EK%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23111'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='21' text-anchor='middle' fill='%23fff'%3Ek%3C/text%3E%3C/svg%3E">
 <style>
-/* One dark ground with an amber accent, matching the design portfolio. Each section is a numbered "track" on a ruled page. */
+/* Plain personal homepage: one column, system fonts, blue underlined links.
+   The only "picture" is my actual design work. No cards, no pills, no section numbers. */
 :root{
-  --ground:#121214; --surface:#1b1b1f; --raise:#232328; --line:#2c2c31;
-  --fg:#efede7; --muted:#a3a2a8; --faint:#6f6e75; --accent:#f3bf4a; --accent-ink:#141416;
-  --blue:#7cc4e4; --red:#f19a8a; --green:#86d6a4;
-  --display:"Unbounded","Arial Black",system-ui,sans-serif;
-  --body:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
-  color-scheme:dark;
+  color-scheme:light dark;
+  --bg:light-dark(#ffffff,#111112);
+  --ink:light-dark(#151515,#e9e7e3);
+  --soft:light-dark(#5d5d5d,#a4a3a0);
+  --rule:light-dark(#e4e2de,#2a2a2c);
+  --link:light-dark(#1d2bd8,#9aa6ff);
+  --mark:light-dark(#fff3b0,#4a4216);
 }
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{margin:0;background:var(--ground);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
-.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-a{color:var(--fg);text-decoration-color:var(--accent);text-underline-offset:3px}
-a:hover{color:var(--accent)}
-a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:3px}
-h1,h2,h3{margin:0;text-wrap:balance}
-p{margin:0}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+main{max-width:680px;margin:0 auto;padding:56px 20px 80px}
+a{color:var(--link);text-underline-offset:2px;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+a:focus-visible{outline:2px solid var(--link);outline-offset:2px;border-radius:2px}
+h1{font-size:30px;line-height:1.15;margin:0 0 14px;text-wrap:balance}
+h2{font-size:19px;margin:52px 0 10px}
+h3{font-size:17px;margin:0}
+p{margin:0 0 14px}
+.soft{color:var(--soft)}
+.small{font-size:14px}
+mark{background:var(--mark);color:inherit;padding:0 2px}
+hr{border:0;border-top:1px solid var(--rule);margin:40px 0}
 
-/* nav */
-nav.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--ground) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-nav.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:56px}
-.mark{font-family:var(--display);font-weight:700;font-size:18px;text-decoration:none;letter-spacing:-.01em}
-.mark span{color:var(--accent)}
-.navlinks{display:flex;gap:20px;font-family:var(--mono);font-size:13px}
-.navlinks a{text-decoration:none;color:var(--muted)}
-.navlinks a:hover{color:var(--fg)}
+/* links list: label left, address right */
+.links{list-style:none;margin:18px 0 0;padding:0;border-top:1px solid var(--rule)}
+.links li{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:12px;padding:9px 0;border-bottom:1px solid var(--rule)}
+.links span{color:var(--soft)}
+.links a{overflow-wrap:anywhere}
 
-/* hero */
-header.hero{padding-block:88px 64px;border-bottom:1px solid var(--line)}
-.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:20px}
-.hero h1{font-family:var(--display);font-weight:700;font-size:clamp(2.6rem,9vw,6.2rem);line-height:.95;letter-spacing:-.025em}
-.hero h1 .dot{color:var(--accent)}
-.hero .lede{max-width:60ch;color:var(--muted);font-size:1.12rem;margin-top:26px}
-.hero .lede strong{color:var(--fg);font-weight:500}
-.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px}
-.btn{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:13px;text-decoration:none;padding:10px 16px;border-radius:999px;border:1px solid var(--line);color:var(--fg);background:var(--surface)}
-.btn:hover{border-color:var(--accent);color:var(--fg)}
-.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:500}
-.btn.primary:hover{color:var(--accent-ink);filter:brightness(1.08)}
-.status{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:40px;font-family:var(--mono);font-size:13px;color:var(--muted)}
-.status b{color:var(--fg);font-weight:500}
-.status .live::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green);margin-right:8px;vertical-align:1px}
+/* project entries */
+.things{list-style:none;margin:0;padding:0}
+.things li{padding:14px 0;border-bottom:1px solid var(--rule)}
+.things li:last-child{border-bottom:0}
+.things h3 a{color:inherit}
+.things p{margin:4px 0 0}
+.meta{font-size:14px;color:var(--soft);font-weight:400}
 
-/* sections */
-section.track{padding-block:72px;border-bottom:1px solid var(--line)}
-.sec-head{display:grid;grid-template-columns:72px minmax(0,1fr);gap:4px 16px;margin-bottom:36px}
-.sec-num{font-family:var(--mono);font-size:13px;color:var(--accent);padding-top:10px;grid-row:span 2}
-.sec-head h2{font-family:var(--display);font-weight:500;font-size:clamp(1.6rem,4vw,2.4rem);line-height:1.1}
-.sec-head p{color:var(--muted);max-width:62ch}
+/* design strip: a sideways scroller of real work */
+.strip{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:14px -20px 8px;padding:0 20px 10px}
+.strip a{flex:0 0 auto;scroll-snap-align:start;display:block;width:190px;text-decoration:none;color:inherit}
+.strip img{display:block;width:190px;height:190px;object-fit:contain;background:#1e1e1e;border-radius:4px}
+.strip span{display:block;font-size:14px;margin-top:6px}
 
-/* project cards */
-.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:22px;display:flex;flex-direction:column;gap:12px;min-width:0}
-.card .kind{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
-.card h3{font-family:var(--display);font-weight:500;font-size:1.25rem;line-height:1.2}
-.card p{color:var(--muted);font-size:.96rem}
-.chips{display:flex;flex-wrap:wrap;gap:6px;padding:0;margin:0;list-style:none}
-.chips li{font-family:var(--mono);font-size:11.5px;border:1px solid var(--line);color:var(--muted);padding:2px 9px;border-radius:999px}
-.card .go{margin-top:auto;padding-top:6px;display:flex;flex-wrap:wrap;gap:8px 18px;font-family:var(--mono);font-size:13px}
-.card.soon{background:transparent;border-style:dashed}
-.card.soon .kind{color:var(--faint)}
+#lab-list{list-style:none;margin:10px 0 0;padding:0}
+#lab-list li{padding:6px 0}
 
-/* labs */
-.lab-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.lab{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:8px;text-decoration:none;min-width:0}
-.lab:hover{border-color:var(--accent);color:var(--fg)}
-.lab .lab-top{display:flex;justify-content:space-between;gap:8px;font-family:var(--mono);font-size:11.5px;color:var(--muted)}
-.lab .lab-title{font-weight:700;font-size:1.02rem;line-height:1.3}
-.tk{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.08em;padding:1px 8px;border-radius:999px;border:1px solid currentColor}
-.tk-blue{color:var(--blue)} .tk-red{color:var(--red)} .tk-network,.tk-linux{color:var(--green)} .tk-web,.tk-cloud{color:var(--accent)}
-.lab-empty{border:1px dashed var(--line);border-radius:10px;padding:24px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
-.lab-empty h3{font-size:1.05rem;font-weight:700;margin-bottom:6px}
-.lab-empty p{color:var(--muted);font-size:.95rem}
-.path{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
-.path li{display:grid;grid-template-columns:88px minmax(0,1fr);gap:12px;font-size:.95rem}
-.path .when{font-family:var(--mono);font-size:12px;color:var(--accent);padding-top:2px}
-.path span{color:var(--muted)}
-.path b{color:var(--fg);font-weight:500}
-.more{margin-top:20px;font-family:var(--mono);font-size:13px}
+footer{margin-top:56px;font-size:14px;color:var(--soft)}
 
-/* design */
-.design{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:12px}
-.piece{grid-column:span 4;background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
-.piece.wide{grid-column:span 8}
-.piece .plates{display:grid;grid-template-columns:repeat(var(--cols,1),minmax(0,1fr));gap:2px;background:var(--line)}
-.piece figure{margin:0;background:#1e1e1e;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;overflow:hidden}
-.piece figure.land{aspect-ratio:535/320}
-.piece img{width:100%;height:100%;object-fit:contain;display:block}
-.piece .cap{padding:16px 18px 18px;display:flex;flex-direction:column;gap:4px}
-.piece .cap .kind{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
-.piece .cap h3{font-size:1.05rem;font-weight:700}
-.piece .cap p{color:var(--muted);font-size:.92rem}
-@media (prefers-reduced-motion:no-preference){.piece img{transition:transform .4s ease}.piece figure:hover img{transform:scale(1.04)}}
-
-/* ai + channels */
-.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
-.tools{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
-.tools li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;padding:16px 0;border-top:1px solid var(--line)}
-.tools li:last-child{border-bottom:1px solid var(--line)}
-.tools b{font-weight:700}
-.tools span{color:var(--muted);font-size:.95rem}
-.channels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.channel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:22px;text-decoration:none;display:flex;flex-direction:column;gap:6px}
-.channel:hover{border-color:var(--accent);color:var(--fg)}
-.channel .kind{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-.channel b{font-family:var(--display);font-weight:500;font-size:1.2rem}
-
-footer{padding-block:56px 72px}
-footer .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between;align-items:end}
-footer h2{font-family:var(--display);font-weight:500;font-size:clamp(1.5rem,4vw,2.2rem);line-height:1.1;max-width:18ch}
-footer .links{display:flex;flex-wrap:wrap;gap:10px}
-footer small{display:block;width:100%;color:var(--faint);font-family:var(--mono);font-size:12px;margin-top:24px}
-
-@media (max-width:900px){
-  .lab-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .piece,.piece.wide{grid-column:span 6}
-}
-@media (max-width:700px){
-  .navlinks{gap:14px;font-size:12px}
-  .navlinks a.hide-sm{display:none}
-  header.hero{padding-block:56px 44px}
-  section.track{padding-block:52px}
-  .sec-head{grid-template-columns:minmax(0,1fr)}
-  .sec-num{padding-top:0;grid-row:auto}
-  .cards,.lab-grid,.split,.channels,.lab-empty{grid-template-columns:minmax(0,1fr)}
-  .piece,.piece.wide{grid-column:1/-1}
-  .tools li{grid-template-columns:minmax(0,1fr);gap:2px}
+@media(max-width:600px){
+  main{padding-top:36px}
+  h1{font-size:26px}
+  .links li{grid-template-columns:minmax(0,1fr);gap:0}
+  .strip a,.strip img{width:150px}.strip img{height:150px}
 }
 </style>
 </head>
 <body>
-
-<nav class="top" aria-label="Main"><div class="wrap">
-  <a class="mark" href="#top">kyga<span>.</span></a>
-  <div class="navlinks">
-    <a href="#projects">Projects</a>
-    <a href="#labs">Labs</a>
-    <a href="#design">Design</a>
-    <a class="hide-sm" href="#contact">Contact</a>
-  </div>
-</div></nav>
-
-<header class="hero" id="top"><div class="wrap">
-  <p class="eyebrow">Software development · Security · Design</p>
-  <h1>Fabian<br>“Kyga” Glimbrand<span class="dot">.</span></h1>
-  <p class="lede">I'm a <strong>software development student at Kristianstad University</strong> working in Java and Python, getting hands-on with <strong>cybersecurity</strong>, and designing logos and stream graphics on the side. This page collects what I build, what I practise and what I make.</p>
-  <div class="cta">
-    <a class="btn primary" href="#projects">See projects</a>
-    <a class="btn" href="https://github.com/FabsG-ui">GitHub</a>
-    <a class="btn" href="https://www.linkedin.com/in/fabian-glimbrand">LinkedIn</a>
-  </div>
-  <div class="status">
-    <span class="live">Open to <b>part-time, summer and internship</b> roles</span>
-    <span>Based in <b>Skåne, Sweden</b></span>
-    <span>Speaks <b>English and Swedish</b></span>
-  </div>
-</div></header>
-
 <main>
 
-<section class="track" id="projects"><div class="wrap">
-  <div class="sec-head">
-    <span class="sec-num">01</span>
-    <h2>Projects</h2>
-    <p>Code I've written or shipped. Course projects go public only after they're graded.</p>
-  </div>
-  <div class="cards">
-    <article class="card">
-      <span class="kind">Python · Discord bot</span>
-      <h3>Turn Queue Bot</h3>
-      <p>A Discord bot for communities that share something in timed turns: slash commands, reminders, a leaderboard and state that survives restarts. Covered by 35 automated tests running in GitHub Actions.</p>
-      <ul class="chips"><li>Python</li><li>discord.py</li><li>pytest</li><li>GitHub Actions</li></ul>
-      <div class="go"><a href="https://github.com/FabsG-ui/turn-queue-bot">Source on GitHub →</a></div>
-    </article>
-    <article class="card">
-      <span class="kind">Web app · Built with Lovable</span>
-      <h3>Studybloom</h3>
-      <p>A calm exam countdown and study planner. Import your timetable as an .ics file and it turns exam dates into a balanced plan. Has a demo mode, dark mode and Swedish/English.</p>
-      <ul class="chips"><li>React</li><li>Tailwind CSS</li><li>Lovable Cloud</li></ul>
-      <div class="go"><a href="https://studybloomer.lovable.app">Open the live app →</a></div>
-    </article>
-    <article class="card">
-      <span class="kind">AI agents · Automation</span>
-      <h3>Study automation</h3>
-      <p>Scheduled AI agents read my university's Canvas (REST API) and timetable every four hours, keep my notes vault in sync through Git, update a priority board and push deadlines to my phone.</p>
-      <ul class="chips"><li>Claude Code</li><li>REST APIs</li><li>Git</li><li>iCal</li></ul>
-      <div class="go"><span style="color:var(--muted)">Private: it runs on my own course data</span></div>
-    </article>
-    <article class="card soon">
-      <span class="kind">Java · Coming January 2027</span>
-      <h3>Text-based RPG in Java</h3>
-      <p>Linked rooms, inventory, turn-based combat and save/load through serialization. It's a course project, so the source goes public once it's graded.</p>
-      <ul class="chips"><li>Java</li><li>OOP</li><li>Serialization</li></ul>
-    </article>
-  </div>
-</div></section>
+<h1>Hi, I'm Fabian. Online I go by Kyga.</h1>
+<p>I'm in my first year of the software development programme at Kristianstad University. Before that I spent six years abroad, four of them at a British school in Bangkok, so English comes as easily to me as Swedish.</p>
+<p>Most of my time goes to Java and Python for uni, a growing interest in cybersecurity, and design work for streamers and music people on the side. This page is where I keep all of it in one place.</p>
+<p><mark>Right now I'm looking for part-time IT, help desk or developer work in Skåne</mark>, plus summer jobs and internships for 2027.</p>
 
-<section class="track" id="labs"><div class="wrap">
-  <div class="sec-head">
-    <span class="sec-num">02</span>
-    <h2>Security labs</h2>
-    <p>Write-ups of the labs, CTFs and home-lab work I do. Each one covers the goal, my method and what a defender would do. They never include flags or answers.</p>
-  </div>
-  <div id="lab-list" class="lab-grid" hidden></div>
-  <div id="lab-empty" class="lab-empty">
-    <div>
-      <h3>First write-ups land in December 2026</h3>
-      <p>I'm starting with defensive security and networking basics, then working towards a SOC analyst profile. Every finished lab shows up here automatically.</p>
-    </div>
-    <ol class="path">
-      <li><span class="when">Dec 2026</span><span><b>TryHackMe</b>: Pre Security, then Cyber Security 101</span></li>
-      <li><span class="when">Dec–Feb</span><span><b>Cisco Skills for All</b>: networking basics and Linux</span></li>
-      <li><span class="when">Spring 2027</span><span><b>Microsoft SC-900</b>, plus monthly CTFs on picoCTF</span></li>
-      <li><span class="when">Summer 2027</span><span><b>CompTIA Security+</b></span></li>
-    </ol>
-  </div>
-  <p class="more"><a href="https://github.com/FabsG-ui/security-labs">All write-ups on GitHub →</a></p>
-</div></section>
+<ul class="links">
+  <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/fabian-glimbrand">linkedin.com/in/fabian-glimbrand</a></li>
+  <li><span>GitHub</span><a href="https://github.com/FabsG-ui">github.com/FabsG-ui</a></li>
+  <li><span>Design portfolio</span><a href="design/">fabsg-ui.github.io/design</a></li>
+  <li><span>Security labs</span><a href="https://github.com/FabsG-ui/security-labs">github.com/FabsG-ui/security-labs</a></li>
+  <li><span>Studybloom (app)</span><a href="https://studybloomer.lovable.app">studybloomer.lovable.app</a></li>
+  <li><span>Twitch</span><a href="https://www.twitch.tv/kygafuelz">twitch.tv/kygafuelz</a></li>
+  <li><span>YouTube</span><a href="https://www.youtube.com/@kygafuelz">youtube.com/@kygafuelz</a></li>
+</ul>
 
-<section class="track" id="design"><div class="wrap">
-  <div class="sec-head">
-    <span class="sec-num">03</span>
-    <h2>Design work</h2>
-    <p>Freelance logos, stream graphics and event visuals for streamers, music projects and online communities. Made in Figma, Photoshop and OBS. <a href="design/">See the full design portfolio</a>.</p>
-  </div>
-  <div class="design">
-    <article class="piece wide">
-      <div class="plates" style="--cols:2">
-        <figure><img src="assets/img/gg-cypher-poster.webp" alt="GG Cypher poster styled like a music player screen" loading="lazy" width="828" height="1172"></figure>
-        <figure><img src="assets/img/gg-cypher-card.webp" alt="GG Cypher artist card styled as a now-playing screen" loading="lazy" width="936" height="1172"></figure>
-      </div>
-      <div class="cap"><span class="kind">Event identity · GG Media</span><h3>GG Cypher</h3><p>Poster, artist cards, logo and stream screens for a live-streamed music cypher, all borrowing the look of a music player.</p></div>
-    </article>
-    <article class="piece">
-      <div class="plates"><figure><img src="assets/img/raid-sub-luck.webp" alt="Raid Luck and Sub Luck badge emotes" loading="lazy" width="800" height="587"></figure></div>
-      <div class="cap"><span class="kind">Emotes · Streamer hyuslive</span><h3>Raid Luck and Sub Luck</h3><p>A matching pair of stitched-badge emotes, one bright color per event.</p></div>
-    </article>
-    <article class="piece">
-      <div class="plates" style="--cols:2">
-        <figure><img src="assets/img/k-neutral-wordmark.webp" alt="K Neutral red condensed wordmark" loading="lazy" width="528" height="520"></figure>
-        <figure><img src="assets/img/k-neutral-key.webp" alt="K Neutral antique key mark" loading="lazy" width="528" height="520"></figure>
-      </div>
-      <div class="cap"><span class="kind">Logo · Band</span><h3>K Neutral</h3><p>A condensed red wordmark where an antique key stands in as a letter.</p></div>
-    </article>
-    <article class="piece">
-      <div class="plates"><figure><img src="assets/img/vrchat-wings.webp" alt="Pink wings emblem in a white roundel" loading="lazy" width="1172" height="1172"></figure></div>
-      <div class="cap"><span class="kind">Logo · VRChat community</span><h3>Society emblem</h3><p>Soft pink wings in a white roundel for a player society.</p></div>
-    </article>
-    <article class="piece">
-      <div class="plates" style="--cols:1">
-        <figure class="land"><img src="assets/img/twitch-panels.webp" alt="Snakeskin Twitch panels: Rules, About Me, Donate and Specs" loading="lazy" width="800" height="367"></figure>
-      </div>
-      <div class="cap"><span class="kind">Stream branding · Own channel</span><h3>Snakeskin panels</h3><p>The panel and scene set live on my own Twitch channel.</p></div>
-    </article>
-  </div>
-</div></section>
+<h2>Stuff I've built</h2>
+<ul class="things">
+  <li>
+    <h3><a href="https://github.com/FabsG-ui/turn-queue-bot">Turn Queue Bot</a></h3>
+    <p class="meta">Python, discord.py, pytest</p>
+    <p>A Discord bot for servers where people take turns at something. Slash commands, reminders, a leaderboard, and it remembers everything after a restart. I wrote 35 tests for it and they run on every push.</p>
+  </li>
+  <li>
+    <h3>Running a bot on a Linux server</h3>
+    <p class="meta">Linux, SSH, MobaXterm</p>
+    <p>I keep my own Discord automation bot running on a remote Linux server. I connect over SSH with MobaXterm to deploy changes, start and restart it, and keep it up. It's where I picked up most of my Linux command line.</p>
+  </li>
+  <li>
+    <h3><a href="https://studybloomer.lovable.app">Studybloom</a></h3>
+    <p class="meta">React, Tailwind, built with Lovable</p>
+    <p>An exam countdown and study planner. You import your timetable as an .ics file and it spreads your studying out before each exam. Has a demo mode if you want to try it.</p>
+  </li>
+  <li>
+    <h3>My study setup</h3>
+    <p class="meta">Claude Code, REST APIs, Git</p>
+    <p>A few scheduled AI agents check my university's Canvas and timetable every four hours, sync my notes and tell me what's due. It's private since it runs on my own course data, but it's the thing I use most every day.</p>
+  </li>
+  <li>
+    <h3>Text RPG in Java <span class="meta">(code goes up in January)</span></h3>
+    <p>Rooms, an inventory, turn-based fights and saving to file. It's a course project, so I'll publish it once it's graded.</p>
+  </li>
+</ul>
 
-<section class="track" id="ai"><div class="wrap">
-  <div class="sec-head">
-    <span class="sec-num">04</span>
-    <h2>AI tools I use</h2>
-    <p>Part of the Gen AI Track at Kristianstad University. How I actually use each tool.</p>
-  </div>
-  <ul class="tools">
-    <li><b>Claude Code</b><span>Coding agent that plans, tests and commits in real repositories. Built Turn Queue Bot and my study automation with it, including scheduled cloud runs.</span></li>
-    <li><b>Claude</b><span>Projects, Artifacts, Skills, connectors (MCP) and browser use. Built interactive quiz pages, a study priority board and this site's design section.</span></li>
-    <li><b>Lovable</b><span>Built Studybloom by prompting: React, Tailwind and Lovable Cloud for login and a database, then tested and fixed it through follow-ups.</span></li>
-    <li><b>ChatGPT</b><span>Coding tutor set up to give hints instead of full solutions, and exam practice one question at a time.</span></li>
-  </ul>
-</div></section>
+<h2>Design</h2>
+<p>I've been doing logos, emotes and stream graphics since I was about 15, mostly in Figma and Photoshop. A few favourites below, and <a href="design/">the full portfolio here</a>.</p>
+<div class="strip" aria-label="Design work">
+  <a href="design/#p-gg"><img src="assets/img/gg-cypher-poster.webp" alt="GG Cypher event poster styled like a music player" loading="lazy" width="828" height="1172"><span>GG Cypher, for GG Media</span></a>
+  <a href="design/#p-tw"><img src="assets/img/twitch-panels.webp" alt="Snakeskin Twitch panels" loading="lazy" width="800" height="367"><span>My own Twitch panels</span></a>
+  <a href="design/#p-hy"><img src="assets/img/raid-sub-luck.webp" alt="Raid Luck and Sub Luck emotes" loading="lazy" width="800" height="587"><span>Emotes for hyuslive</span></a>
+  <a href="design/#p-kn"><img src="assets/img/k-neutral-wordmark.webp" alt="K Neutral band wordmark" loading="lazy" width="528" height="520"><span>K Neutral band logo</span></a>
+  <a href="design/#p-vr"><img src="assets/img/vrchat-wings.webp" alt="Pink wings emblem" loading="lazy" width="1172" height="1172"><span>VRChat society emblem</span></a>
+</div>
 
-<section class="track" id="channels"><div class="wrap">
-  <div class="sec-head">
-    <span class="sec-num">05</span>
-    <h2>Channels</h2>
-    <p>Where I stream and post videos as kygafuelz.</p>
-  </div>
-  <div class="channels">
-    <a class="channel" href="https://www.twitch.tv/kygafuelz"><span class="kind">Twitch</span><b>twitch.tv/kygafuelz</b></a>
-    <a class="channel" href="https://www.youtube.com/@kygafuelz"><span class="kind">YouTube</span><b>@kygafuelz</b></a>
-  </div>
-</div></section>
+<h2>Security</h2>
+<p>I'm teaching myself security on TryHackMe and doing Advent of Code this December. When I finish a lab I write up what I did and what a defender would do about it (never the flags). They show up here as I go.</p>
+<ul id="lab-list"><li class="soft">The first write-ups are coming after my exams in mid-December.</li></ul>
+
+<h2>Other things about me</h2>
+<p>I've worked summers at Skånes Djurpark, where I ended up training new staff, and at City Gross and a café in Höör. I stream as kygafuelz. Away from screens it's Muay Thai and diving (I'm an SSI Open Water diver).</p>
+<p>I use AI tools a lot, mostly Claude, Lovable and ChatGPT, and I'm on the Gen AI Track at HKR. I try to use them to build things, not to skip learning.</p>
+
+<hr>
+<p>Best way to reach me is a message on <a href="https://www.linkedin.com/in/fabian-glimbrand">LinkedIn</a>.</p>
+<footer>Fabian Glimbrand · Kristianstad, Sweden · updated December 2026</footer>
 
 </main>
-
-<footer id="contact"><div class="wrap">
-  <h2>Hiring for a student role? Let's talk.</h2>
-  <div class="links">
-    <a class="btn primary" href="https://www.linkedin.com/in/fabian-glimbrand">Message me on LinkedIn</a>
-    <a class="btn" href="https://github.com/FabsG-ui">GitHub</a>
-  </div>
-  <small>© 2026 Fabian Glimbrand</small>
-</div></footer>
-
 <script>
-// Security labs: read labs.json from the security-labs repo and show finished labs, newest first.
-(function(){
-  var REPO = "https://github.com/FabsG-ui/security-labs/tree/main/";
-  var SRC = "https://raw.githubusercontent.com/FabsG-ui/security-labs/main/labs.json";
-  var list = document.getElementById("lab-list"), empty = document.getElementById("lab-empty");
-  function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c];});}
-  fetch(SRC,{cache:"no-store"}).then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(function(labs){
-    labs = (Array.isArray(labs)?labs:[]).filter(function(l){ return l && l.status==="done" && l.path; });
-    labs.sort(function(a,b){ return String(b.date).localeCompare(String(a.date)); });
-    if(!labs.length) return;
-    list.innerHTML = labs.slice(0,9).map(function(l){
-      var track = /^[a-z]+$/.test(l.track||"") ? l.track : "web";
-      var skills = (l.skills||[]).slice(0,4).map(function(s){return "<li>"+esc(s)+"</li>";}).join("");
-      return '<a class="lab" href="'+REPO+encodeURI(l.path)+'">'+
-        '<span class="lab-top"><span>'+esc(l.date)+' · '+esc(l.platform)+'</span><span class="tk tk-'+track+'">'+esc(l.track)+'</span></span>'+
-        '<span class="lab-title">'+esc(l.title)+'</span>'+
-        (skills?'<ul class="chips">'+skills+'</ul>':'')+'</a>';
-    }).join("");
-    list.hidden = false; empty.hidden = true;
-  }).catch(function(){ /* keep the empty state */ });
-})();
+{
+  // Security labs: finished write-ups from the security-labs repo, newest first.
+  const REPO = "https://github.com/FabsG-ui/security-labs/tree/main/";
+  const SRC = "https://raw.githubusercontent.com/FabsG-ui/security-labs/main/labs.json";
+  const list = document.getElementById("lab-list");
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+  fetch(SRC, {cache:"no-store"}).then(r => { if (!r.ok) throw 0; return r.json(); }).then(labs => {
+    labs = (Array.isArray(labs) ? labs : []).filter(l => l && l.status === "done" && l.path);
+    labs.sort((a, b) => String(b.date).localeCompare(String(a.date)));
+    if (!labs.length) return;
+    list.innerHTML = labs.slice(0, 10).map(l =>
+      '<li><a href="' + REPO + encodeURI(l.path) + '">' + esc(l.title) + '</a> <span class="small soft">' +
+      esc(l.platform) + ', ' + esc(l.date) + '</span></li>').join("");
+  }).catch(() => {});
+}
 </script>
 </body>
 </html>
