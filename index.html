@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fabian Glimbrand (Kyga)</title>
-<meta name="description" content="Fabian &quot;Kyga&quot; Glimbrand. Software development student in Kristianstad. My links, projects, security labs and design work in one place.">
+<meta name="description" content="Fabian &quot;Kyga&quot; Glimbrand. I build things: a TV box with a phone remote, Discord bots, a Java RPG and design work for streamers.">
 <meta property="og:title" content="Fabian &quot;Kyga&quot; Glimbrand">
-<meta property="og:description" content="My links, projects, security labs and design work in one place.">
-<meta property="og:image" content="https://fabsg-ui.github.io/assets/img/gg-cypher-poster.webp">
+<meta property="og:description" content="Things I've built: a TV box with a phone remote, Discord bots, a Java RPG and design work.">
+<meta property="og:image" content="https://fabsg-ui.github.io/assets/img/tv-box.webp">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23111'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='21' text-anchor='middle' fill='%23fff'%3Ek%3C/text%3E%3C/svg%3E">
 <style>
 /* Plain personal homepage: one column, system fonts, blue underlined links.
@@ -49,6 +49,8 @@ hr{border:0;border-top:1px solid var(--rule);margin:40px 0}
 .things li:last-child{border-bottom:0}
 .things h3 a{color:inherit}
 .things p{margin:4px 0 0}
+.shot{display:block;margin-top:12px}
+.shot img{display:block;width:100%;height:auto;border-radius:4px}
 .meta{font-size:14px;color:var(--soft);font-weight:400}
 
 /* design strip: a sideways scroller of real work */
@@ -74,45 +76,49 @@ footer{margin-top:56px;font-size:14px;color:var(--soft)}
 <main>
 
 <h1>Hi, I'm Fabian. Online I go by Kyga.</h1>
-<p>I'm in my first year of the software development programme at Kristianstad University. Before that I spent six years abroad, four of them at a British school in Bangkok, so English comes as easily to me as Swedish.</p>
-<p>Most of my time goes to Java and Python for uni, a growing interest in cybersecurity, and design work for streamers and music people on the side. This page is where I keep all of it in one place.</p>
-<p><mark>Right now I'm looking for part-time IT, help desk or developer work in Skåne</mark>, plus summer jobs and internships for 2027.</p>
+<p>I like building things people around me end up using. The latest is a TV box I made for my dad from an old laptop, with your phone as the remote. Right now I'm writing a text RPG in Java.</p>
+<p>I study software development at Kristianstad University (first year) and make graphics for streamers and music people on the side.</p>
+<p><mark>I'm looking for part-time IT, help desk or developer work in Skåne</mark>, plus summer jobs and internships for 2027.</p>
 
 <ul class="links">
   <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/fabian-glimbrand">linkedin.com/in/fabian-glimbrand</a></li>
   <li><span>GitHub</span><a href="https://github.com/FabsG-ui">github.com/FabsG-ui</a></li>
   <li><span>Design portfolio</span><a href="design/">fabsg-ui.github.io/design</a></li>
   <li><span>Security labs</span><a href="https://github.com/FabsG-ui/security-labs">github.com/FabsG-ui/security-labs</a></li>
-  <li><span>Studybloom (app)</span><a href="https://studybloomer.lovable.app">studybloomer.lovable.app</a></li>
   <li><span>Twitch</span><a href="https://www.twitch.tv/kygafuelz">twitch.tv/kygafuelz</a></li>
   <li><span>YouTube</span><a href="https://www.youtube.com/@kygafuelz">youtube.com/@kygafuelz</a></li>
+</ul>
+
+<h2>Working on now</h2>
+<ul class="things">
+  <li>
+    <h3>Text RPG in Java</h3>
+    <p>Rooms to walk between, an inventory, turn-based fights and saving to a file. It's a course project, so the code goes up once it's graded.</p>
+  </li>
+  <li>
+    <h3>My study setup</h3>
+    <p class="meta">Claude Code, REST APIs, Git</p>
+    <p>Every four hours it checks my university's Canvas and timetable, updates my notes and tells me what's due. I also made quiz pages on top of it that pick questions from whatever I'm worst at. It's private because it runs on my own course data, but I use it every day.</p>
+  </li>
 </ul>
 
 <h2>Stuff I've built</h2>
 <ul class="things">
   <li>
+    <h3><a href="https://github.com/FabsG-ui/laptop-tv-box">Laptop TV box</a></h3>
+    <p class="meta">PowerShell, C#, HTML, JavaScript. Built together with Claude.</p>
+    <p>My dad wanted more on his TV than his Apple TV had. So an old laptop runs the TV, and you scan a QR code to get a remote on your phone, with nothing to install. It only works on our home Wi-Fi. The hard part was making it work for people who don't care about computers, so there's a help page with buttons like "No sound" that try to fix the problem.</p>
+    <a class="shot" href="https://github.com/FabsG-ui/laptop-tv-box"><img src="assets/img/tv-box.webp" alt="The TV screen asking what you want to watch, next to the remote on a phone" loading="lazy" width="1360" height="765"></a>
+  </li>
+  <li>
     <h3><a href="https://github.com/FabsG-ui/turn-queue-bot">Turn Queue Bot</a></h3>
-    <p class="meta">Python, discord.py, pytest</p>
-    <p>A Discord bot for servers where people take turns at something. Slash commands, reminders, a leaderboard, and it remembers everything after a restart. I wrote 35 tests for it and they run on every push.</p>
+    <p class="meta">Python, discord.py, pytest. Built together with Claude.</p>
+    <p>A Discord bot for servers where people take turns at something. You join a queue, it reminds you when you're up next, and it keeps a leaderboard. It has 35 tests that run on every push.</p>
   </li>
   <li>
     <h3>Running a bot on a Linux server</h3>
     <p class="meta">Linux, SSH, MobaXterm</p>
-    <p>I keep my own Discord automation bot running on a remote Linux server. I connect over SSH with MobaXterm to deploy changes, start and restart it, and keep it up. It's where I picked up most of my Linux command line.</p>
-  </li>
-  <li>
-    <h3><a href="https://studybloomer.lovable.app">Studybloom</a></h3>
-    <p class="meta">React, Tailwind, built with Lovable</p>
-    <p>An exam countdown and study planner. You import your timetable as an .ics file and it spreads your studying out before each exam. Has a demo mode if you want to try it.</p>
-  </li>
-  <li>
-    <h3>My study setup</h3>
-    <p class="meta">Claude Code, REST APIs, Git</p>
-    <p>A few scheduled AI agents check my university's Canvas and timetable every four hours, sync my notes and tell me what's due. It's private since it runs on my own course data, but it's the thing I use most every day.</p>
-  </li>
-  <li>
-    <h3>Text RPG in Java <span class="meta">(code goes up in January)</span></h3>
-    <p>Rooms, an inventory, turn-based fights and saving to file. It's a course project, so I'll publish it once it's graded.</p>
+    <p>I keep my own Discord automation bot running on a remote Linux server. It's where I picked up most of my Linux command line.</p>
   </li>
 </ul>
 
@@ -128,11 +134,11 @@ footer{margin-top:56px;font-size:14px;color:var(--soft)}
 
 <h2>Security</h2>
 <p>I'm teaching myself security on TryHackMe and doing Advent of Code this December. When I finish a lab I write up what I did and what a defender would do about it (never the flags). They show up here as I go.</p>
-<ul id="lab-list"><li class="soft">The first write-ups are coming after my exams in mid-December.</li></ul>
+<ul id="lab-list"><li class="soft">No write-ups yet. The first ones are on their way.</li></ul>
 
 <h2>Other things about me</h2>
-<p>I've worked summers at Skånes Djurpark, where I ended up training new staff, and at City Gross and a café in Höör. I stream as kygafuelz. Away from screens it's Muay Thai and diving (I'm an SSI Open Water diver).</p>
-<p>I use AI tools a lot, mostly Claude, Lovable and ChatGPT, and I'm on the Gen AI Track at HKR. I try to use them to build things, not to skip learning.</p>
+<p>I lived abroad for six years, four of them at a British school in Bangkok, so English comes as easily to me as Swedish. I've worked summers at Skånes Djurpark, where I ended up training new staff, and at City Gross and a café in Höör. I stream as kygafuelz. Away from screens it's Muay Thai and diving (I'm an SSI Open Water diver).</p>
+<p>I use AI tools a lot, mostly Claude and ChatGPT, and I'm on the Gen AI Track at HKR. I try to use them to build things, not to skip learning.</p>
 
 <hr>
 <p>Best way to reach me is a message on <a href="https://www.linkedin.com/in/fabian-glimbrand">LinkedIn</a>.</p>
